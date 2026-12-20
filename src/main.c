@@ -721,6 +721,10 @@ int _tmain(int argc, TCHAR **argv) {
         ft_stamp_ptr = &ft_stamp;
     }
 
+    if (opt_parser.index == argc) {
+        die(true, _T("%s: Missing file operand.\r\n"), prog_name);
+    }
+
     if (stamp_ref_file_input) {
         if (!get_ref_timestamps(stamp_ref_file_input, &ref_stamps)) {
             DWORD err = GetLastError();
@@ -733,10 +737,6 @@ int _tmain(int argc, TCHAR **argv) {
         }
 
         ref_stamps_ptr = &ref_stamps;
-    }
-
-    if (opt_parser.index == argc) {
-        die(true, _T("%s: Missing file operand.\r\n"), prog_name);
     }
 
     TimestampOperation op = prepare_timestamp(
