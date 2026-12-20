@@ -585,6 +585,33 @@ static noreturn void die(bool print_help_hint, const TCHAR *fmt, ...) {
     exit(EXIT_FAILURE);
 }
 
+/*!
+ * @brief
+ * Reports an option parsing error to stderr and exits the program with a
+ * failure status.
+ * 
+ * @param parser
+ * Pointer to the option parser containing the error details.
+ */
+static noreturn void handle_option_parser_errors(const OptionParser *parser) {
+    assert(parser);
+
+    switch (parser->error) {
+        case GETOPT_ERR_OPT_UNKNOWN:
+            die(true, _T("%s: Unknown option '-%c'.\r\n"), prog_name, parser->option);
+            break;
+        case GETOPT_ERR_OPT_REQ_ARG:
+            die(true, _T("%s: Option '-%c' requires an argument.\r\n"), prog_name, parser->option);
+            break;
+        case GETOPT_ERR_LONG_OPT_UNSUPPORTED:
+            die(true, _T("%s: Long options are not supported.\r\n"), prog_name);
+            break;
+        default:
+            die(true, _T("%s: Option is missing or the format is invalid.\r\n"), prog_name);
+            break;
+    }
+}
+
 int _tmain(int argc, TCHAR **argv) {
     #ifndef UNICODE
     SetConsoleOutputCP(1252);
@@ -643,15 +670,8 @@ int _tmain(int argc, TCHAR **argv) {
                 show_version = true;
                 break;
             default:
-                if (opt_parser.error == GETOPT_ERR_LONG_OPT_UNSUPPORTED) {
-                    die(true, _T("%s: Long options are not supported.\r\n"), prog_name);
-                } else if (opt_parser.error == GETOPT_ERR_OPT_UNKNOWN) {
-                    die(true, _T("%s: Option '-%c' is illegal.\r\n"), prog_name, opt_parser.option);
-                } else if (opt_parser.error == GETOPT_ERR_OPT_REQ_ARG) {
-                    die(true, _T("%s: Option '-%c' requires an argument.\r\n"), prog_name, opt_parser.option);
-                } else {
-                    die(true, _T("%s: Option is missing or the format is invalid.\r\n"), prog_name);
-                }
+                handle_option_parser_errors(&opt_parser);
+                break;
         }
     }
 
