@@ -4,9 +4,9 @@ Have you ever used the `touch` command on a GNU/Linux or macOS system? That is e
 
 This is not a clone or fork of the GNU Coreutils `touch`, and although the core functionality is the same, there are still some significant differences between the two.
 
-The Command Line
+The command line
 ----------------
-### Basic Syntax
+### Basic syntax
 `touch [OPTION]... FILE...`
 
 The `...` indicates that you may specify multiple options and multiple files. If options are used, they must appear before the file operands; otherwise, they may be interpreted as filenames.
@@ -14,12 +14,12 @@ The `...` indicates that you may specify multiple options and multiple files. If
 ### Options
 Please refer to [cli-help.txt](cli-help.txt) for a detailed overview of the utility's command line interface.
 
-#### Option Specification Quirks
+#### Option specification quirks
 * The order of options does not matter.
 * Flag options can be combined together. For example: `touch -a -m -c` can be written as `touch -amc`.
 * Options that take an argument like `-r` and `-t` must have other options separated by whitespace after their argument. For example: `touch -at 20110909T1230 -c`.
 
-Difference With GNU/Linux
+Difference with GNU/Linux
 -------------------------
 You may refer to the [man page](https://man7.org/linux/man-pages/man1/touch.1.html) of the GNU/Linux command for comparison, but in summary:
 * Long option variants like `--no-create` for `-c` are not supported.
@@ -52,16 +52,16 @@ Once added to PATH, the `touch` command becomes immediately available without re
 > Unblock-File config-path.ps1
 > ```
 
-Build From Source
+Build from source
 -----------------
 This utility is written in C, using Visual Studio 2026 with MSVC v145 and Windows 11 SDK 26100 ([10.0.26100.0](https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads#windows-11--26100-versions)). The solution and project files are present in the `visualstudio\` directory. Simply run the IDE and build. Alternatively, there is also a `dev\build.ps1` script to compile the code if you only have a standalone Build Tools installation or don't feel like firing up the IDE.
 
-### Unicode Support
+### Unicode support
 Support for Unicode (UTF-16, really) is provided via the Windows `tchar.h` header and its macros, which help automatically determine whether or not wide character types should be used, based on the *Character Set* setting in the Visual Studio project properties. Without Unicode support enabled, the program will not be able to to touch filenames like `مرحبا привет こんにちは` because the entrypoint itself will fail to properly receive Unicode command line arguments.
 
-Usage Examples
+Usage examples
 --------------
-### Basic Usage
+### Basic usage
 ```shell
 # Updates the "Created" timestamp of File1
 # If File1 does not exist, it will be created
@@ -77,7 +77,7 @@ touch -c File1 File2 File3
 touch -r RefFile File
 ```
 
-### Timestamp Formatting: Calendar Dates
+### Timestamp formatting: calendar dates
 ```shell
 # Sets the timestamp to May 22, 2026 at 13:00 local time
 touch -t 2026-05-22T13:00 File
@@ -93,7 +93,7 @@ touch -t 2026-05-22T13:00+05:30 File
 touch -t 20260522T13+0530 File
 ```
 
-### Timestamp Formatting: Ordinal Dates
+### Timestamp formatting: ordinal dates
 ```shell
 # Sets the timestamp to the 142nd day of 2026 at 08:15 UTC
 touch -t 2026-142T08:15Z File
@@ -102,7 +102,7 @@ touch -t 2026-142T08:15Z File
 touch -t 2026142T0815Z File
 ```
 
-### Timestamp Formatting: Week Dates
+### Timestamp formatting: week dates
 ```shell
 # Sets the timestamp to Friday of ISO week 21 in 2026 at 09:45 local time
 touch -t 2026-W21-5T09:45 File
@@ -111,7 +111,7 @@ touch -t 2026-W21-5T09:45 File
 touch -t 2026W215T0945 File
 ```
 
-### Adjusting Current Timestamps
+### Adjusting current timestamps
 ```shell
 # Move the timestamps of File forward by 30s
 touch -A 30 File
@@ -126,7 +126,7 @@ touch -A -120000 File
 touch -t 2026-05-22T13:30:40 -A -40 File
 ```
 
-### Working With Directories
+### Working with directories
 Just like the Unix version, this Windows utility does not create directories if they do not exit. If you want to use `touch` to create a file inside a directory that does not exist, you will need to create it first, then pipe in the path to `touch`. Here are some PowerShell examples to achieve that:
 ```powershell
 # Creates Dir/Subdir/File1
@@ -139,7 +139,7 @@ md Dir/Subdir/ | % { cd $_ } | touch File1
 cd (md Dir/Subdir/) | touch File1
 ```
 
-### File Operand Shell Expansion
+### File operand shell expansion
 Some Unix shells like Bash have a brace expansion feature that can be useful when combined with `touch`. For example, in a Bash shell, you could execute `touch File{1..3}`, which would create the files `File1`, `File2`, and `File3` if they do not exist, or update their timestamps if they exist. This is also possible on Windows with PowerShell, although the syntax is a little bit wordy. Here are some examples:
 ```powershell
 # Creates the files or updates timestamps of File1, File2, File2
@@ -161,7 +161,7 @@ touch -c (gi *.txt)
 touch -c (gi Dir/*)
 ```
 
-Verifying Timestamp Changes
+Verifying timestamp changes
 ---------------------------
 If you need to check a file's timestamps after having called `touch`, I suggest you avoid checking through the Properties dialog of the file (right click &rarr; Properties). For whatever reason, opening the dialog will cause the *Accessed* timestamp to be sometimes updated to current time after the dialog is closed. Alternatively, check using PowerShell, through the `Get-Item` cmdlet, or its `gi` alias:
 ```PowerShell
