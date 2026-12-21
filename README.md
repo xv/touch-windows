@@ -61,32 +61,35 @@ Support for Unicode (UTF-16, really) is provided via the Windows `tchar.h` heade
 
 Usage examples
 --------------
+> [!TIP]
+> When none of `-C`, `-a`, or `-m` are explicitly specified, both `-a` and `-m` are implied by default. Otherwise, only the timestamps corresponding to the explicitly specified options are changed.
+
 ### Basic usage
 ```shell
-# Updates the "Created" timestamp of File1
-# If File1 does not exist, it will be created
-touch -C File1
+# Updates only the "Created" timestamp of File
+# If File does not exist, it will be created
+touch -C File
 
 # Updates the "Accessed" And "Modified" timestamps of File1, File2, File3
 # If these files do not exist, they will NOT be created
 touch -c File1 File2 File3
 
-# Changes the "Accessed" and "Modified" timestamps of File to that of
-# RefFile, and if File does not exist, it will be created with the
-# referenced timestamps
-touch -r RefFile File
+# Changes the "Created", "Accessed" and "Modified" timestamps of File to
+# those of RefFile. And if File does not exist, it will be created with
+# the referenced timestamps
+touch -Cam -r RefFile File
 ```
 
 ### Timestamp formatting: calendar dates
 ```shell
-# Sets the timestamp to May 22, 2026 at 13:00 local time
+# Sets the timestamps to May 22, 2026 at 13:00 local time
 touch -t 2026-05-22T13:00 File
 
 # Same as above, but uses the basic format, allowing hyphens and colons
 # to be omitted and the time precision to be reduced to hours only
 touch -t 20260522T13 File
 
-# Sets the timestamp to May 22, 2026 at 13:00 UTC+05:30
+# Sets the timestamps to May 22, 2026 at 13:00 UTC+05:30
 touch -t 2026-05-22T13:00+05:30 File
 
 # Same as above but in basic format
@@ -95,7 +98,7 @@ touch -t 20260522T13+0530 File
 
 ### Timestamp formatting: ordinal dates
 ```shell
-# Sets the timestamp to the 142nd day of 2026 at 08:15 UTC
+# Sets the timestamps to the 142nd day of 2026 at 08:15 UTC
 touch -t 2026-142T08:15Z File
 
 # Same as above but in basic format
@@ -104,7 +107,7 @@ touch -t 2026142T0815Z File
 
 ### Timestamp formatting: week dates
 ```shell
-# Sets the timestamp to Friday of ISO week 21 in 2026 at 09:45 local time
+# Sets the timestamps to Friday of ISO week 21 in 2026 at 09:45 local time
 touch -t 2026-W21-5T09:45 File
 
 # Same as above but in basic format
@@ -119,11 +122,14 @@ touch -A 30 File
 # Move the timestamps of File forward by 1m30s
 touch -A 0130 File
 
-# Move the timestamps of File backward by 12h
+# Move the timestamps of File backward by 12 hours
 touch -A -120000 File
 
-# Sets the timestamp to May 22, 2026 at 13:30:00 local time
+# Sets the timestamps to May 22, 2026 at 13:30:00 local time
 touch -t 2026-05-22T13:30:40 -A -40 File
+
+# Copies the timestamps from RefFile, then advances them by 15 minutes
+touch -r RefFile -A 1500 File
 ```
 
 ### Working with directories
