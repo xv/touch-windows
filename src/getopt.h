@@ -25,11 +25,11 @@ typedef struct option_parser {
     // When option parsing ends, this points to the first positional argument,
     // or argc if there are no positional arguments
     int index;
-    // Indicates a GETOPT_ERR_* error code if an error occurs during parsing
+    // A GETOPT_ERR_* code indicating the result of the last parsing operation
     int error;
     // The currently parsed option character
     TCHAR option;
-    // An argument belonging to the current option, if any
+    // Argument belonging to the current option, if any
     TCHAR *option_argument;
     // Remaining characters in the current option group
     TCHAR *remaining;
@@ -39,6 +39,9 @@ typedef struct option_parser {
  * @brief
  * Parses the command-line arguments.
  *
+ * @param parser
+ * Pointer to an OptionParser containing the parser state.
+ * 
  * @param argc
  * Number of command-line arguments passed to the program.
  * 
@@ -46,8 +49,8 @@ typedef struct option_parser {
  * Array of command-line arguments passed to the program.
  *
  * @param opts
- * String containing the options. Options that take an arguments should
- * be succeeded by a colon (:).
+ * String containing the options. Options that require an argument must be
+ * followed by a colon.
  * 
  * @returns
  * The option character on successful parsing.
