@@ -2,8 +2,6 @@ About
 -----
 Have you ever used the `touch` command on a GNU/Linux or macOS system? That is exactly what this utility does. I frequently use the command on Linux to quickly create files and find it rather annoying that I cannot do the same thing when I am back on Windows. As such, I decided to write a native Windows implementation.
 
-This is not a clone or fork of the GNU Coreutils `touch`, and although the core functionality is the same, there are still some significant differences between the two.
-
 The command line
 ----------------
 ### Basic syntax
@@ -19,16 +17,17 @@ Please refer to [cli-help.txt](cli-help.txt) for a detailed overview of the util
 * Flag options can be combined together. For example: `touch -a -m -c` can be written as `touch -amc`.
 * Options that take an argument like `-r` and `-t` must have other options separated by whitespace after their argument. For example: `touch -at 20110909T1230 -c`.
 
-Difference with GNU/Linux
--------------------------
-You may refer to the [man page](https://man7.org/linux/man-pages/man1/touch.1.html) of the GNU/Linux command for comparison, but in summary:
-* Long option variants like `--no-create` for `-c` are not supported.
-* Here, we use `-d` instead of `-h` on Linux to specify no-dereference for symbolic links.
-* Option `--time=WORD` on Linux is not supported here. Use one or both of the `-a`, `-m` options instead.
-* Option `-d` (`--date=STRING`) on Linux is not supported here.
-* The format specifier of the `-t` option differs from the Linux one (`[[CC]YY]MMDDhhmm[.ss]`).
-* The `-A` option does not exist on the Linux version of the command, but it does exist on macOS.
-* The `-C` option does not exist on either the Linux or macOS version of the command.
+Comparison with GNU and BSD `touch`
+-----------------------------------
+While the implementation in this repository retains most option names from its Unix counterparts for familiarity, it does not guarantee 1:1 compatibility with any of them. The following table highlights some of the notable differences:
+
+| **Feature**                  | **This `touch`**                                                  | **GNU/Linux `touch`**                                             | **BSD/macOS `touch`**                                    |
+|------------------------------|-------------------------------------------------------------------|-------------------------------------------------------------------|----------------------------------------------------------|
+| **Long options**             | Not supported.                                                    | Supported (e.g., `--no-create`).                                  | Not supported.                                           |
+| **Date format<br>(`-d`)**    | Not supported.                                                    | Flexible, human-friendly strings (e.g., "next Thursday").         | ISO 8601 format only (`YYYY-MM-DDThh:mm:SS[.frac][tz]`). |
+| **Timestamp format (`-t`)**  | ISO 8601 calendar, ordinal, and week date formats.                | POSIX format (`[[CC]YY]MMDDhhmm[.SS]`).                           | Same as GNU.                                             |
+| **Relative time adjustment** | Uses `-A`; same format as BSD.                                    | No `-A`; equivalent adjustments can be made using `-d`.           | Uses `-A` with format `[-][[hh]mm]ss`.                   |
+| **Symlink dereferencing**    | Follows symlinks by default; uses `-d` to modify the link itself. | Follows symlinks by default; uses `-h` to modify the link itself. | Same as GNU.                                             |
 
 Installation
 ------------
