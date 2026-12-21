@@ -93,7 +93,7 @@ static void print_usage_info(void) {
  * Prints program version information.
  */
 static void print_version_info(void) {
-    console_fprintf(stdout, _T("touch %s (%s)\r\n"), _T(VERSION_STR), _T(BUILD_PLAT));
+    console_fprintf(stdout, _T("touch %s %s\r\n"), _T(VERSION_STR), _T(BUILD_PLAT));
 }
 
 /*!
