@@ -1,6 +1,6 @@
 About
 -----
-Have you ever used the `touch` command on a GNU/Linux or macOS system? That is exactly what this utility does. I frequently use the command on Linux to quickly create files and find it rather annoying that I cannot do the same thing when I am back on Windows. As such, I decided to write a native Windows implementation.
+Unicode-aware Windows CLI utility for creating files and modifying timestamps, modeled after its Unix counterpart.
 
 The command line
 ----------------
